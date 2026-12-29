@@ -2,6 +2,8 @@
 
 import httpx
 
+from lantern_books.apis.payments import _failure_reason
+
 RESOURCES = {"payment": "payments", "parcel": "shipments"}
 
 
@@ -17,7 +19,7 @@ def payment_problem(client: httpx.Client, payment_id: str) -> str:
     payment = response.json()
     if payment["status"] == "succeeded":
         return "The payment went through."
-    return f"The payment failed: {payment['failure_reason']}."
+    return f"The payment failed: {_failure_reason(payment)}."
 
 
 def greeting(agent: str) -> str:
